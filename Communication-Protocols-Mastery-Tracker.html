@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Communication Protocols Mastery — Roadmap & Question Bank</title>
+<style>
+:root{--bg:#0a0c10;--bg2:#111418;--bg3:#181d24;--bg4:#1e2530;--border:#252e3d;--border2:#2e3d52;--text:#dde4f0;--muted:#7a8aaa;--dim:#3d4d66;--green:#4ade80;--blue:#60a5fa;--amber:#fbbf24;--red:#f87171;--purple:#a78bfa;--cyan:#22d3ee;--orange:#fb923c;--mono:'JetBrains Mono',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.hero{background:var(--bg2);border-bottom:1px solid var(--border);padding:32px 24px 24px;text-align:center}
+.hero-tag{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--orange);text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--text);margin-bottom:6px}
+.hero-sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+.hero-stats{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-bottom:20px}
+.stat{text-align:center}
+.stat-val{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--orange)}
+.stat-label{font-size:11px;color:var(--muted);letter-spacing:.05em}
+.overall-bar{max-width:480px;margin:0 auto 8px;height:8px;background:var(--bg4);border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+.overall-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--amber));border-radius:4px;transition:width .5s}
+.overall-label{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.gh-note{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 16px;max-width:600px;margin:16px auto 0;font-size:12px;color:var(--muted);text-align:left}
+.gh-note b{color:var(--text)}
+.phase-nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:50}
+.phase-btn{font-family:var(--mono);font-size:11px;padding:5px 14px;border:1px solid var(--border2);border-radius:4px;background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
+.phase-btn:hover{color:var(--text);border-color:var(--muted)}
+.phase-btn.active{color:var(--orange);border-color:var(--orange);background:rgba(251,146,60,.07)}
+.module-nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 24px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.mod-btn{font-family:var(--mono);font-size:10px;padding:4px 10px;border:1px solid var(--border);border-radius:3px;background:transparent;color:var(--dim);cursor:pointer;transition:all .12s}
+.mod-btn:hover{color:var(--muted);border-color:var(--border2)}
+.mod-btn.done{border-color:var(--green);color:var(--green)}
+.mod-btn.partial{border-color:var(--amber);color:var(--amber)}
+.content{max-width:1100px;margin:0 auto;padding:24px}
+.phase-header{font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:var(--orange);text-transform:uppercase;padding:16px 0 8px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.module{background:var(--bg2);border:1px solid var(--border);border-radius:10px;margin-bottom:20px;overflow:hidden}
+.module-head{padding:16px 20px;cursor:pointer;display:flex;align-items:center;gap:14px;user-select:none;transition:background .12s}
+.module-head:hover{background:var(--bg3)}
+.module-num{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--dim);width:32px;flex-shrink:0}
+.module-icon{font-size:20px;flex-shrink:0}
+.module-info{flex:1}
+.module-title{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--text)}
+.module-desc{font-size:12px;color:var(--muted);margin-top:2px}
+.module-right{text-align:right;flex-shrink:0}
+.mod-count{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.mod-badge{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:3px;margin-top:3px;display:inline-block}
+.badge-ns{background:rgba(61,77,102,.4);color:var(--dim)}
+.badge-ip{background:rgba(251,191,36,.1);color:var(--amber)}
+.badge-done{background:rgba(74,222,128,.1);color:var(--green)}
+.module-chevron{color:var(--dim);font-size:11px;transition:transform .2s;flex-shrink:0}
+.module.open .module-chevron{transform:rotate(90deg)}
+.mod-bar{height:3px;background:var(--bg4);margin:0 20px}
+.mod-bar-fill{height:100%;background:var(--orange);transition:width .4s}
+.module.open .mod-bar{display:none}
+.module-body{display:none;border-top:1px solid var(--border)}
+.module.open .module-body{display:block}
+.q-table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--bg3)}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);text-transform:uppercase;font-weight:600}
+th:first-child{width:42px;text-align:center}
+th:nth-child(2){width:44px}
+th:nth-child(4){width:80px}
+th:nth-child(5){width:90px}
+th:last-child{width:60px}
+tbody tr{border-bottom:1px solid rgba(37,46,61,.6);transition:background .1s;cursor:pointer}
+tbody tr:hover{background:rgba(251,146,60,.03)}
+tbody tr.checked{opacity:.45}
+tbody tr:last-child{border-bottom:none}
+td{padding:9px 12px;font-size:13px;vertical-align:middle}
+td:first-child{text-align:center}
+.cb{width:16px;height:16px;border:1.5px solid var(--border2);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;background:var(--bg3);transition:all .15s}
+tr.checked .cb{background:var(--orange);border-color:var(--orange)}
+.cb-check{display:none;font-size:10px;font-weight:800;color:var(--bg)}
+tr.checked .cb-check{display:block}
+.q-num{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.q-text{color:var(--text);line-height:1.5}
+tr.checked .q-text{text-decoration:line-through;color:var(--dim)}
+.tag{display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:3px;font-weight:600;letter-spacing:.04em}
+.tag-theory{background:rgba(96,165,250,.12);color:var(--blue);border:1px solid rgba(96,165,250,.25)}
+.tag-code{background:rgba(167,139,250,.12);color:var(--purple);border:1px solid rgba(167,139,250,.25)}
+.tag-debug{background:rgba(248,113,113,.12);color:var(--red);border:1px solid rgba(248,113,113,.25)}
+.tag-design{background:rgba(251,191,36,.12);color:var(--amber);border:1px solid rgba(251,191,36,.25)}
+.diff{display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:3px;font-weight:700;letter-spacing:.04em}
+.diff-B{background:rgba(74,222,128,.1);color:var(--green)}
+.diff-I{background:rgba(251,191,36,.1);color:var(--amber)}
+.diff-A{background:rgba(248,113,113,.1);color:var(--red)}
+.issue-link{font-family:var(--mono);font-size:10px;color:var(--dim)}
+.issue-link:hover{color:var(--blue)}
+td.issue-cell{font-size:11px}
+.mod-stats{display:flex;gap:20px;padding:12px 20px;background:var(--bg3);border-bottom:1px solid var(--border);font-size:12px}
+.ms{color:var(--muted)}
+.ms span{font-family:var(--mono);color:var(--orange);font-weight:700}
+.mod-prog-bar{flex:1;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden;margin-top:6px;align-self:center;max-width:200px}
+.mod-prog-fill{height:100%;background:var(--orange);border-radius:3px;transition:width .4s}
+.footer{text-align:center;padding:32px;font-family:var(--mono);font-size:11px;color:var(--dim);border-top:1px solid var(--border);margin-top:20px}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+.issue-input{width:52px;font-family:var(--mono);font-size:10px;background:var(--bg3);
+  border:1px solid var(--border2);border-radius:3px;color:var(--muted);
+  padding:3px 5px;text-align:center;outline:none;}
+.issue-input:focus{border-color:var(--cyan);color:var(--text);}
+.issue-open{display:block;font-family:var(--mono);font-size:9px;
+  color:var(--dim);text-decoration:none;margin-top:2px;text-align:center;}
+.issue-open.active{color:var(--blue);}
+.issue-open.active:hover{text-decoration:underline;}
+
+.issue-input{width:52px;font-family:var(--mono);font-size:10px;background:var(--bg3);
+  border:1px solid var(--border2);border-radius:3px;color:var(--muted);
+  padding:3px 5px;text-align:center;outline:none;}
+.issue-input:focus{border-color:var(--cyan);color:var(--text);}
+.issue-open{display:block;font-family:var(--mono);font-size:9px;color:var(--dim);
+  text-decoration:none;margin-top:2px;text-align:center;}
+.issue-open.active{color:var(--blue);}
+.issue-open.active:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">// complete mastery path</div>
+  <h1>COMMUNICATION PROTOCOLS ROADMAP</h1>
+  <div class="hero-sub">FROM SERIAL BASICS TO AUTOMOTIVE ETHERNET · EVERY PROTOCOL · FULL QUESTION BANK</div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-val" id="s-modules">22</div><div class="stat-label">Modules</div></div>
+    <div class="stat"><div class="stat-val" id="s-total">0</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-val">3</div><div class="stat-label">Phases</div></div>
+    <div class="stat"><div class="stat-val">∞</div><div class="stat-label">Extra drills</div></div>
+  </div>
+  <div style="color:var(--muted);font-size:12px;margin-bottom:16px">
+    Foundation — 15 Qs/module &nbsp;·&nbsp; Intermediate — 20 Qs &nbsp;·&nbsp; Advanced — 25 Qs
+  </div>
+  <div class="overall-bar"><div class="overall-fill" id="overall-fill" style="width:0%"></div></div>
+  <div class="overall-label">
+    <b id="done-count">0</b> / <b id="total-count">0</b> questions done &nbsp;
+    <b id="pct-label">0%</b> overall &nbsp;
+    <b id="mod-done">0</b> / <b id="mod-total">22</b> modules complete
+  </div>
+  <div class="gh-note">
+    <b>GitHub sync:</b> Export progress JSON → commit to your repo →
+    GitHub Actions updates README badges automatically.
+    Progress key: <code>comms_mastery_v1</code> (browser localStorage)
+  </div>
+</div>
+
+<nav class="phase-nav">
+  <button class="phase-btn active" onclick="filterPhase(0)">All phases</button>
+  <button class="phase-btn" onclick="filterPhase(1)">Phase 01 · Foundation</button>
+  <button class="phase-btn" onclick="filterPhase(2)">Phase 02 · Intermediate</button>
+  <button class="phase-btn" onclick="filterPhase(3)">Phase 03 · Advanced</button>
+</nav>
+
+<div class="module-nav" id="mod-nav"></div>
+<div class="content" id="content"></div>
+<div class="footer">COMMUNICATION PROTOCOLS MASTERY · 22 MODULES · TRANSMIT. RECEIVE. DEBUG. REPEAT.</div>
+
+<script>
+const SKEY = 'comms_mastery_v1';
+const GH_REPO = 'Srivathsan98/Communication-Protocols-Mastery';
+
+const MODULES = [
+// ═══════════════════════════════════════════════════════════
+// PHASE 1 — FOUNDATION
+// ═══════════════════════════════════════════════════════════
+{
+  id:'m01',phase:1,num:'01',icon:'📡',title:'Communication Fundamentals',
+  desc:'Signals, encoding, framing, bandwidth, latency, throughput, OSI model basics.',
+  qs:[
+    ['What is the difference between bandwidth and throughput?','T','B'],
+    ['What is latency? What are the main components of latency in a serial link?','T','B'],
+    ['What is the difference between synchronous and asynchronous communication?','T','B'],
+    ['What is bit rate vs baud rate? When are they different?','T','B'],
+    ['What is NRZ (Non-Return-to-Zero) encoding? What are its drawbacks?','T','B'],
+    ['What is Manchester encoding? What problem does it solve over NRZ?','T','B'],
+    ['What is the OSI model? Name all 7 layers and their roles.','T','B'],
+    ['What is the difference between half-duplex and full-duplex communication?','T','B'],
+    ['What is a frame? What is framing and why is it needed?','T','B'],
+    ['What is error detection vs error correction? Name two methods for each.','T','B'],
+    ['What is CRC (Cyclic Redundancy Check)? How is it computed?','T','B'],
+    ['What is a parity bit? What is its limitation?','T','B'],
+    ['What is the difference between serial and parallel communication?','T','B'],
+    ['What is impedance matching? Why does it matter at high frequencies?','T','B'],
+    ['What is differential signaling? How does it improve noise immunity?','T','B'],
+  ]
+},
+{
+  id:'m02',phase:1,num:'02',icon:'🔌',title:'UART — Universal Async Receiver/Transmitter',
+  desc:'UART framing, baud rate, start/stop bits, parity, flow control, RS-232 vs RS-485.',
+  qs:[
+    ['What is UART? How does it work without a shared clock?','T','B'],
+    ['Describe the UART frame format: start bit, data bits, parity, stop bits.','T','B'],
+    ['What is baud rate? How do you calculate the bit time at 115200 baud?','T','B'],
+    ['What are common UART baud rates? What determines the max baud rate?','T','B'],
+    ['What is the purpose of the start bit in UART?','T','B'],
+    ['What is UART parity? Name and explain the three types.','T','B'],
+    ['What is hardware flow control in UART? What signals are used (RTS/CTS)?','T','B'],
+    ['What is software flow control (XON/XOFF)?','T','B'],
+    ['What is RS-232? How does it differ from TTL UART levels?','T','B'],
+    ['What is RS-485? How does it enable multi-drop and longer distances?','T','B'],
+    ['How do you configure UART in Linux using termios?','C','B'],
+    ['What is cfsetispeed / cfsetospeed in termios?','C','B'],
+    ['How do you set 8N1 (8 data bits, no parity, 1 stop bit) in termios?','C','B'],
+    ['How do you enable RS-485 half-duplex mode in Linux?','C','I'],
+    ['What is a UART FIFO? How does it reduce interrupt overhead?','T','B'],
+    ['What causes UART overrun error? How do you detect it in Linux?','D','I'],
+    ['What is the difference between canonical and raw mode in termios?','T','I'],
+    ['How do you implement non-blocking UART read in Linux?','C','I'],
+    ['Debug: UART receiving garbage characters. What are the common causes?','D','I'],
+    ['How do you use minicom or screen to test a UART link?','C','I'],
+  ]
+},
+{
+  id:'m03',phase:1,num:'03',icon:'🔗',title:'I2C — Inter-Integrated Circuit',
+  desc:'I2C protocol, addressing, ACK/NACK, clock stretching, multi-master, SMBus.',
+  qs:[
+    ['What is I2C? What is its physical layer (number of wires, signal names)?','T','B'],
+    ['What are the I2C speed modes? (standard, fast, fast-plus, high-speed, ultra-fast)','T','B'],
+    ['How does I2C addressing work? What is the difference between 7-bit and 10-bit addressing?','T','B'],
+    ['What is the I2C START condition? What is the STOP condition?','T','B'],
+    ['What is ACK and NACK in I2C? When does a slave send NACK?','T','B'],
+    ['What is clock stretching? How does it allow a slow slave to pause the master?','T','B'],
+    ['How does multi-master I2C arbitration work?','T','B'],
+    ['What is I2C bus pullup resistor? How do you select the right value?','T','B'],
+    ['What is a repeated START condition? When is it used?','T','B'],
+    ['How do you read a register from an I2C device? Describe the full transaction.','C','B'],
+    ['How do you use i2cdetect from Linux userspace?','C','B'],
+    ['How do you use i2cget and i2cset to read/write registers?','C','B'],
+    ['What is SMBus? How does it differ from I2C?','T','B'],
+    ['What is SMBus block read/write? How is it different from I2C byte operations?','T','I'],
+    ['How do you write a minimal Linux I2C kernel driver?','C','I'],
+    ['What is the i2c_msg structure? Describe its fields.','C','I'],
+    ['How do you perform a combined I2C write-then-read in one transaction?','C','I'],
+    ['Debug: I2C device not responding (all 0x7F in i2cdetect). What are the causes?','D','I'],
+    ['Debug: I2C transaction times out randomly. What should you check?','D','I'],
+    ['What is I3C? How does it improve bandwidth and power vs I2C?','T','A'],
+  ]
+},
+{
+  id:'m04',phase:1,num:'04',icon:'⚡',title:'SPI — Serial Peripheral Interface',
+  desc:'SPI modes, CPOL/CPHA, CS management, full-duplex, daisy chain, Linux spidev.',
+  qs:[
+    ['What is SPI? How many wires does it use and what are they called?','T','B'],
+    ['What is CPOL (Clock Polarity)? What are its two values?','T','B'],
+    ['What is CPHA (Clock Phase)? What are its two values?','T','B'],
+    ['Describe the 4 SPI modes (0,1,2,3) in terms of CPOL and CPHA.','T','B'],
+    ['How does Chip Select (CS/SS) work in SPI?','T','B'],
+    ['How do you select the correct SPI mode for a device?','T','B'],
+    ['What is SPI full-duplex? How do MOSI and MISO work simultaneously?','T','B'],
+    ['What is a daisy-chain SPI configuration?','T','B'],
+    ['What is the spidev driver in Linux? How do you open and use it?','C','B'],
+    ['How do you perform a full-duplex SPI transfer using ioctl SPI_IOC_MESSAGE?','C','B'],
+    ['How do you set SPI speed, bits-per-word, and mode from Linux userspace?','C','B'],
+    ['What is the difference between SPI and I2C? When do you choose SPI over I2C?','T','B'],
+    ['How do you write a minimal SPI kernel driver?','C','I'],
+    ['What is the spi_transfer structure? What fields does it contain?','C','I'],
+    ['What is DMA-backed SPI transfer? How does it improve performance?','T','I'],
+    ['How do you handle multiple SPI devices sharing the same bus?','T','I'],
+    ['Debug: SPI transfer returns all 0xFF. What are the likely causes?','D','I'],
+    ['Debug: SPI device works at 1 MHz but fails at 10 MHz. What do you check?','D','I'],
+    ['What is Quad-SPI (QSPI)? How does it increase throughput?','T','A'],
+    ['What is DSPI (Dual SPI) vs standard SPI?','T','A'],
+  ]
+},
+{
+  id:'m05',phase:1,num:'05',icon:'🔁',title:'JTAG & SWD — Debug Interfaces',
+  desc:'JTAG TAP state machine, SWD, OpenOCD, boundary scan, debug vs production use.',
+  qs:[
+    ['What is JTAG? What are the 4 mandatory JTAG signals?','T','B'],
+    ['What is the JTAG TAP (Test Access Port) state machine?','T','B'],
+    ['What are the JTAG instructions DR-SCAN and IR-SCAN?','T','B'],
+    ['What is boundary scan? How does it help with board testing?','T','B'],
+    ['What is SWD (Serial Wire Debug)? How does it reduce JTAG pin count?','T','B'],
+    ['How does SWD differ from JTAG in terms of protocol?','T','B'],
+    ['What is OpenOCD? How do you connect to a target?','C','B'],
+    ['How do you use OpenOCD with GDB for hardware debugging?','C','B'],
+    ['What is a JTAG chain? How do you configure multiple devices on one chain?','T','B'],
+    ['What is TRST (Test Reset)? Is it mandatory?','T','B'],
+    ['What is a J-Link? How does it compare to a custom OpenOCD adapter?','T','I'],
+    ['How do you disable JTAG in production firmware for security?','T','I'],
+    ['What is CoreSight? How does it extend ARM debugging capabilities?','T','I'],
+    ['What is ETM (Embedded Trace Macrocell)? What does it enable?','T','I'],
+    ['What is the difference between a debug probe and a programmer?','T','B'],
+  ]
+},
+
+// ═══════════════════════════════════════════════════════════
+// PHASE 2 — INTERMEDIATE
+// ═══════════════════════════════════════════════════════════
+{
+  id:'m06',phase:2,num:'06',icon:'🚌',title:'CAN Bus — Classic CAN',
+  desc:'CAN 2.0A/B frames, arbitration, error handling, bus-off, SocketCAN on Linux.',
+  qs:[
+    ['What is CAN bus? Why was it developed for automotive?','T','B'],
+    ['What is the CAN physical layer? How many wires and what are the voltage levels?','T','B'],
+    ['What is a CAN data frame? Describe all fields (SOF, ID, RTR, DLC, data, CRC, EOF).','T','B'],
+    ['What is the difference between CAN 2.0A (standard) and 2.0B (extended) frames?','T','B'],
+    ['How does CAN arbitration work? What is CSMA/CD+AMP?','T','B'],
+    ['Why does the node with the lowest ID always win arbitration?','T','B'],
+    ['What is a remote frame (RTF) in CAN?','T','B'],
+    ['What is an error frame in CAN? What triggers it?','T','B'],
+    ['What are the CAN error states: error active, error passive, bus-off?','T','B'],
+    ['What is the transmit error counter (TEC) and receive error counter (REC)?','T','B'],
+    ['How does a node recover from bus-off state?','T','B'],
+    ['What is bit stuffing in CAN? Why is it needed?','T','B'],
+    ['What is CAN bit timing? What are the time quanta segments?','T','B'],
+    ['How do you set up a CAN interface in Linux with ip link?','C','B'],
+    ['How do you send a CAN frame with cansend?','C','B'],
+    ['How do you capture CAN traffic with candump?','C','B'],
+    ['How do you use a raw CAN socket in C to send and receive frames?','C','I'],
+    ['How do you set CAN filters on a raw socket to only receive specific IDs?','C','I'],
+    ['Debug: CAN bus shows only error frames. What are the common causes?','D','I'],
+    ['What is the maximum data payload of a classic CAN frame?','T','B'],
+  ]
+},
+{
+  id:'m07',phase:2,num:'07',icon:'🚗',title:'CAN FD — CAN with Flexible Data Rate',
+  desc:'CAN FD frames, speed switching, BRS/ESI bits, DLC extension, Linux CAN FD.',
+  qs:[
+    ['What is CAN FD? What problem does it solve compared to classic CAN?','T','B'],
+    ['What is the maximum data payload in a CAN FD frame?','T','B'],
+    ['What is the maximum data phase bit rate in CAN FD?','T','B'],
+    ['What is the BRS (Bit Rate Switch) bit in a CAN FD frame?','T','B'],
+    ['What is the ESI (Error Status Indicator) bit in CAN FD?','T','B'],
+    ['How does the DLC field work differently in CAN FD vs classic CAN?','T','B'],
+    ['What is the FDF (FD Frame) bit?','T','B'],
+    ['What is the difference between nominal bit timing and data bit timing in CAN FD?','T','I'],
+    ['How does transceiver selection differ for CAN FD vs classic CAN?','T','I'],
+    ['How do you configure CAN FD on a Linux interface with ip link?','C','I'],
+    ['How do you send a CAN FD frame with cansend?','C','I'],
+    ['How do you write a C program using a raw socket to send CAN FD frames?','C','I'],
+    ['Are classic CAN nodes and CAN FD nodes compatible on the same bus?','T','I'],
+    ['What is ISO CAN FD vs non-ISO CAN FD? What changed?','T','I'],
+    ['Debug: CAN FD frame transmitted but received as classic CAN frame. Why?','D','I'],
+    ['What is the impact of CAN FD on EMC (electromagnetic compatibility)?','T','A'],
+    ['What is CAN XL? How does it extend CAN FD?','T','A'],
+    ['How do you profile CAN FD bus load with canbusload?','C','A'],
+    ['What is the transceiver propagation delay impact on CAN FD bit timing?','T','A'],
+    ['How do you calculate the maximum CAN FD bus length for a given data rate?','T','A'],
+  ]
+},
+{
+  id:'m08',phase:2,num:'08',icon:'🏎️',title:'LIN Bus',
+  desc:'LIN frame format, master/slave, schedule table, diagnostic frames, LIN 2.x.',
+  qs:[
+    ['What is LIN bus? What automotive applications use it?','T','B'],
+    ['How many wires does LIN use? What voltage levels?','T','B'],
+    ['What is the LIN frame format? Describe its fields.','T','B'],
+    ['What is the role of the master in LIN? What is a slave?','T','B'],
+    ['What is the LIN schedule table?','T','B'],
+    ['What is the LIN break field? How is it detected by slaves?','T','B'],
+    ['What is the sync field in LIN?','T','B'],
+    ['What is the protected identifier (PID) in LIN? How is it calculated?','T','B'],
+    ['What is the difference between LIN 1.x and LIN 2.x?','T','B'],
+    ['What is LIN diagnostics? What are master request and slave response frames?','T','I'],
+    ['What is the LIN checksum? Classic vs enhanced checksum?','T','I'],
+    ['How do you interface with a LIN bus from Linux?','C','I'],
+    ['What is a LIN cluster? How many nodes can a LIN bus support?','T','B'],
+    ['What is LIN sleep mode and wakeup?','T','I'],
+    ['What is the typical use of LIN in a door module or seat control?','T','B'],
+  ]
+},
+{
+  id:'m09',phase:2,num:'09',icon:'🕸️',title:'USB Protocol',
+  desc:'USB architecture, enumeration, endpoints, transfer types, descriptors, gadget framework.',
+  qs:[
+    ['What is the USB topology? What are host, hub, and device?','T','B'],
+    ['What are the USB speed standards? (LS, FS, HS, SS, SS+) with their bit rates.','T','B'],
+    ['What is USB enumeration? Describe the full process step by step.','T','B'],
+    ['What are USB endpoints? What is endpoint 0 used for?','T','B'],
+    ['What are the four USB transfer types? When is each used?','T','B'],
+    ['What is a control transfer? What are its three stages?','T','B'],
+    ['What is a bulk transfer? What guarantees does it provide?','T','B'],
+    ['What is an interrupt transfer? What is the polling interval?','T','B'],
+    ['What is an isochronous transfer? What guarantees does it provide?','T','B'],
+    ['What is a USB descriptor? Name five types.','T','B'],
+    ['What is the device descriptor? What fields does it contain?','T','B'],
+    ['What is the configuration descriptor? What does it define?','T','B'],
+    ['How does a Linux USB host driver bind to a device?','T','I'],
+    ['What is libusb? How do you open a device and perform a bulk transfer?','C','I'],
+    ['What is the USB gadget framework in Linux? What does it allow?','T','I'],
+    ['What is USB OTG? What is dual-role port (DRP)?','T','I'],
+    ['What is USB Power Delivery (USB PD)?','T','I'],
+    ['How does USB 3.x SuperSpeed differ from USB 2.0 HS in physical layer?','T','I'],
+    ['Debug: USB device enumerates but driver does not bind. How do you diagnose?','D','I'],
+    ['What is a USB composite device? Give an example.','T','I'],
+  ]
+},
+{
+  id:'m10',phase:2,num:'10',icon:'💻',title:'PCIe — PCI Express',
+  desc:'PCIe topology, lanes, TLPs, BAR, MSI/MSI-X, Linux PCIe driver basics.',
+  qs:[
+    ['What is PCIe? How does it differ from the original PCI bus?','T','B'],
+    ['What is a PCIe lane? What is a link made of?','T','B'],
+    ['What are PCIe generations? (Gen 1 through Gen 6) with bandwidth per lane.','T','B'],
+    ['What is the PCIe topology? What are root complex, switch, and endpoint?','T','B'],
+    ['What is a TLP (Transaction Layer Packet)? Name three types.','T','B'],
+    ['What is a Memory Read TLP vs Memory Write TLP?','T','B'],
+    ['What is a BAR (Base Address Register)? How does the OS use it?','T','B'],
+    ['What is PCIe configuration space? How do you read it with lspci?','C','B'],
+    ['What is the difference between MSI and MSI-X interrupts?','T','I'],
+    ['How does PCIe DMA work? What is peer-to-peer DMA?','T','I'],
+    ['What is IOMMU? How does it protect DMA in a PCIe system?','T','I'],
+    ['How do you write a minimal PCIe driver in Linux?','C','I'],
+    ['What is PCIe link training? What states does it go through?','T','I'],
+    ['What is a PCIe hot plug? How does Linux handle it?','T','I'],
+    ['What is SR-IOV (Single Root I/O Virtualization)?','T','A'],
+    ['How do you enable a PCIe device for DMA in Linux using dma_alloc_coherent?','C','A'],
+    ['What is PCIe error reporting (AER - Advanced Error Reporting)?','T','A'],
+    ['Debug: PCIe device shows in lspci but driver fails to probe. Why?','D','A'],
+    ['What is NVMe over PCIe? How does the NVMe queue model work?','T','A'],
+    ['What is CXL (Compute Express Link)? How does it extend PCIe?','T','A'],
+  ]
+},
+{
+  id:'m11',phase:2,num:'11',icon:'🌐',title:'Ethernet & TCP/IP Stack',
+  desc:'Ethernet frame, MAC/IP/TCP/UDP, ARP, socket programming, raw sockets.',
+  qs:[
+    ['What is an Ethernet frame? Describe all fields.','T','B'],
+    ['What is the MAC address? How is it structured (OUI + device)?','T','B'],
+    ['What is ARP? How does it resolve IP to MAC?','T','B'],
+    ['What is an IP header? Name 5 key fields and their purpose.','T','B'],
+    ['What is the difference between TCP and UDP?','T','B'],
+    ['What is the TCP 3-way handshake?','T','B'],
+    ['What is the TCP 4-way teardown? What is TIME_WAIT?','T','B'],
+    ['What is TCP flow control? What is the sliding window?','T','B'],
+    ['What is TCP congestion control? Name the algorithms.','T','B'],
+    ['How do you create a TCP client socket in C?','C','B'],
+    ['How do you create a TCP server socket in C?','C','B'],
+    ['How does UDP differ from TCP at the socket API level?','C','B'],
+    ['What is a raw socket? When would you use one?','T','I'],
+    ['How do you send a raw Ethernet frame using a raw socket?','C','I'],
+    ['What is ethtool? How do you check NIC capabilities?','C','I'],
+    ['What is VLAN (802.1Q)? How do you configure one in Linux?','C','I'],
+    ['What is the difference between a hub, switch, and router?','T','B'],
+    ['What is multicast? How does IGMP manage multicast group membership?','T','I'],
+    ['Debug: TCP connection established but data transfer stalls. Investigation steps.','D','I'],
+    ['What is TCP_NODELAY? When should you set it?','T','I'],
+  ]
+},
+{
+  id:'m12',phase:2,num:'12',icon:'⏱️',title:'Automotive Ethernet & TSN',
+  desc:'100BASE-T1, 1000BASE-T1, IEEE TSN standards 802.1AS/Qbv, OPEN Alliance.',
+  qs:[
+    ['What is Automotive Ethernet? Why was it developed?','T','B'],
+    ['What is 100BASE-T1? How does it differ from 100BASE-TX?','T','B'],
+    ['What is 1000BASE-T1 (IEEE 802.3bp)? What cable does it use?','T','B'],
+    ['What is BroadR-Reach? How does it relate to 100BASE-T1?','T','B'],
+    ['What is the OPEN Alliance? What does it standardize?','T','B'],
+    ['What is TSN (Time-Sensitive Networking)? What problem does it solve?','T','I'],
+    ['What is IEEE 802.1AS (gPTP)? What does it provide?','T','I'],
+    ['What is IEEE 802.1Qbv (Enhancements for Scheduled Traffic)?','T','I'],
+    ['What is IEEE 802.1Qbu (Frame Preemption)?','T','I'],
+    ['What is IEEE 802.1CB (Frame Replication and Elimination for Reliability)?','T','I'],
+    ['How does gPTP synchronize clocks across an Ethernet network?','T','I'],
+    ['What is the grandmaster clock in gPTP? How is it selected?','T','I'],
+    ['How do you set up a PTP clock in Linux using ptp4l?','C','I'],
+    ['What is phc2sys? What does it do?','C','I'],
+    ['What is the difference between TSN and standard Ethernet QoS?','T','I'],
+    ['What is an Ethernet switch with TSN capability?','T','A'],
+    ['How does Qbv traffic shaping work? What is a Gate Control List?','T','A'],
+    ['What is the Zephyr TSN stack?','T','A'],
+    ['How do you measure Ethernet latency and jitter on an embedded system?','C','A'],
+    ['What is the automotive use case for TSN? (ADAS sensor fusion example)','T','A'],
+  ]
+},
+
+// ═══════════════════════════════════════════════════════════
+// PHASE 3 — ADVANCED
+// ═══════════════════════════════════════════════════════════
+{
+  id:'m13',phase:3,num:'13',icon:'🔬',title:'UDS — Unified Diagnostic Services',
+  desc:'ISO 14229 sessions, services, security access, DTC, flash programming.',
+  qs:[
+    ['What is UDS (ISO 14229)? What is its purpose?','T','B'],
+    ['What are the three UDS session types? How do you switch between them?','T','B'],
+    ['What is service 0x10 DiagnosticSessionControl? What sub-functions exist?','T','B'],
+    ['What is service 0x11 ECUReset? What reset types does it support?','T','B'],
+    ['What is service 0x19 ReadDTCInformation? Name three sub-functions.','T','B'],
+    ['What is service 0x22 ReadDataByIdentifier? Give an example.','C','B'],
+    ['What is service 0x2E WriteDataByIdentifier? When is it used?','C','B'],
+    ['What is service 0x27 SecurityAccess? Describe the seed/key mechanism.','T','B'],
+    ['What is service 0x28 CommunicationControl? What does it disable/enable?','T','I'],
+    ['What is service 0x3E TesterPresent? Why is it needed?','T','B'],
+    ['What is service 0x31 RoutineControl? What are its three sub-functions?','T','I'],
+    ['What is the UDS flash programming sequence (services 0x34 through 0x37)?','T','I'],
+    ['What is a DTC (Diagnostic Trouble Code)? What is its format?','T','B'],
+    ['What is DTC status byte? Name 4 status bits and their meaning.','T','I'],
+    ['What is freeze frame data in UDS?','T','I'],
+    ['How do you implement a Python UDS client using the udsoncan library?','C','I'],
+    ['What is negative response code (NRC)? Name 5 common NRCs.','T','I'],
+    ['What is the difference between functional addressing and physical addressing in UDS?','T','I'],
+    ['What is extended data record in DTC reading?','T','I'],
+    ['How do you implement a UDS server (tester simulator) in Python?','C','A'],
+    ['What is UDS over CAN (ISO 15765-2 / ISO-TP)? What is flow control?','T','A'],
+    ['What is ISO-TP segmentation? Describe single frame, first frame, consecutive frame.','T','A'],
+    ['What is the difference between UDS and KWP2000?','T','A'],
+    ['How does UDS security access prevent unauthorized ECU access?','T','A'],
+    ['What is XCP (ASAM MCD-1 XCP)? How does it differ from UDS?','T','A'],
+  ]
+},
+{
+  id:'m14',phase:3,num:'14',icon:'🌊',title:'DoIP — Diagnostics over IP',
+  desc:'ISO 13400, DoIP architecture, vehicle announcement, routing activation, diagnostic messages.',
+  qs:[
+    ['What is DoIP (ISO 13400)? Why was it introduced?','T','I'],
+    ['What is the DoIP logical address? How is it assigned?','T','I'],
+    ['What is the DoIP vehicle announcement message?','T','I'],
+    ['What is routing activation in DoIP?','T','I'],
+    ['What transport protocol does DoIP use? (TCP/UDP)','T','I'],
+    ['What is the DoIP header structure?','T','I'],
+    ['How does a DoIP client connect to a vehicle and route UDS messages?','T','I'],
+    ['What is the DoIP entity status response?','T','I'],
+    ['How does DoIP relate to UDS? Is it a replacement for CAN-based diagnostics?','T','I'],
+    ['How do you implement a DoIP tester in Python?','C','A'],
+    ['What is the DoIP gateway? How does it bridge Ethernet and CAN-based ECUs?','T','A'],
+    ['What port does DoIP use? What is the discovery mechanism?','T','I'],
+    ['How do you test DoIP communication with Wireshark?','C','A'],
+    ['What is the DoIP activation type? What are its values?','T','A'],
+    ['What security considerations apply to DoIP in production vehicles?','T','A'],
+  ]
+},
+{
+  id:'m15',phase:3,num:'15',icon:'🏗️',title:'SOME/IP — Scalable service-Oriented Middleware',
+  desc:'SOME/IP header, methods, events, SD, vsomeip, AUTOSAR Adaptive.',
+  qs:[
+    ['What is SOME/IP? What problem does it solve in automotive Ethernet?','T','I'],
+    ['What is a SOME/IP service? What is a service instance?','T','I'],
+    ['What is a SOME/IP method call? What is the message type field?','T','I'],
+    ['What is a SOME/IP notification event? How does it differ from a method?','T','I'],
+    ['What is SOME/IP-SD (Service Discovery)?','T','I'],
+    ['What are the SD entry types: OfferService, FindService, SubscribeEventgroup?','T','I'],
+    ['What is an event group in SOME/IP-SD?','T','I'],
+    ['What is the SOME/IP header format? Describe its fields.','T','I'],
+    ['What transport protocol does SOME/IP use?','T','I'],
+    ['What is vsomeip? How do you configure a service with it?','C','I'],
+    ['How do you write a SOME/IP service provider using vsomeip in C++?','C','A'],
+    ['How do you write a SOME/IP service consumer in C++?','C','A'],
+    ['What is the SOME/IP serialization format?','T','A'],
+    ['How does SOME/IP relate to AUTOSAR Adaptive ara::com?','T','A'],
+    ['Debug: SOME/IP service not discovered on the network. Checklist.','D','A'],
+    ['What is SOME/IP multicast vs unicast for event notifications?','T','A'],
+    ['What is the relationship between SOME/IP and DDS?','T','A'],
+    ['How do you use Wireshark to decode SOME/IP traffic?','C','A'],
+    ['What is the SOME/IP-TP (Transport Protocol) extension for large payloads?','T','A'],
+    ['How does SOME/IP handle session management and request IDs?','T','A'],
+  ]
+},
+{
+  id:'m16',phase:3,num:'16',icon:'📨',title:'MQTT & IoT Protocols',
+  desc:'MQTT broker/client, QoS levels, retained messages, LWT, MQTT 5, CoAP.',
+  qs:[
+    ['What is MQTT? What is the publish-subscribe model?','T','B'],
+    ['What is an MQTT broker? Give two examples.','T','B'],
+    ['What is a topic in MQTT? What are wildcard characters + and #?','T','B'],
+    ['What are the three MQTT QoS levels? Describe each.','T','I'],
+    ['What is a retained message in MQTT? How is it different from a regular message?','T','I'],
+    ['What is LWT (Last Will and Testament) in MQTT?','T','I'],
+    ['What is MQTT persistent session? What does clean session mean?','T','I'],
+    ['How do you connect to an MQTT broker in C using the Paho library?','C','I'],
+    ['How do you publish and subscribe in Python using paho-mqtt?','C','I'],
+    ['What is MQTT over WebSocket? When is it used?','T','I'],
+    ['What is MQTT 5.0? What new features does it add over 3.1.1?','T','I'],
+    ['What is the MQTT CONNECT packet? What fields does it carry?','T','I'],
+    ['What is CoAP? How does it differ from MQTT?','T','I'],
+    ['What is CoAP observe? How does it compare to MQTT subscribe?','T','I'],
+    ['How do you run a local Mosquitto broker and test it from the command line?','C','I'],
+    ['What is MQTT-SN? Why is it used for constrained devices?','T','A'],
+    ['How do you implement TLS for MQTT broker-client communication?','C','A'],
+    ['What is the AWS IoT MQTT endpoint? How does device authentication work?','T','A'],
+    ['Debug: MQTT messages not received despite successful subscribe. Checklist.','D','A'],
+    ['What is the difference between MQTT retained message and DDS transient local durability?','T','A'],
+  ]
+},
+{
+  id:'m17',phase:3,num:'17',icon:'🌩️',title:'gRPC & Protocol Buffers',
+  desc:'Protobuf encoding, gRPC service definition, streaming, error handling, embedded use.',
+  qs:[
+    ['What is Protocol Buffers (protobuf)? How does it differ from JSON?','T','I'],
+    ['What is a .proto file? Write a simple message and service definition.','C','I'],
+    ['What are protobuf field types? What is the difference between int32 and sint32?','T','I'],
+    ['What is field number in protobuf? Why must it never change?','T','I'],
+    ['What is protobuf wire format? What are the 6 wire types?','T','A'],
+    ['What is gRPC? What transport does it use?','T','I'],
+    ['What are the four gRPC communication patterns?','T','I'],
+    ['How do you implement a unary gRPC service in Python?','C','I'],
+    ['How do you implement a server-streaming gRPC call?','C','I'],
+    ['How do you implement a bidirectional streaming gRPC call?','C','A'],
+    ['What is gRPC status code? Name 5 common codes.','T','I'],
+    ['What is gRPC deadline/timeout? How do you set it?','C','I'],
+    ['What is gRPC metadata? How does it compare to HTTP headers?','T','I'],
+    ['What is gRPC-Web? How does it enable browser access?','T','A'],
+    ['How do you use gRPC with TLS and mutual authentication?','C','A'],
+    ['What is protobuf backward compatibility? How do you add a new field safely?','T','I'],
+    ['What is gRPC reflection? How does grpc_cli use it?','T','A'],
+    ['How do you use gRPC in an embedded Linux system?','T','A'],
+    ['Debug: gRPC call returns UNAVAILABLE. What do you check?','D','A'],
+    ['What is the difference between gRPC and REST? When to use each?','T','I'],
+  ]
+},
+{
+  id:'m18',phase:3,num:'18',icon:'🔒',title:'Wireless Protocols',
+  desc:'Wi-Fi 802.11, Bluetooth Classic vs BLE, Zigbee, LoRaWAN, cellular IoT.',
+  qs:[
+    ['What is 802.11? What frequency bands do a/b/g/n/ac/ax use?','T','B'],
+    ['What is OFDM? How does it improve multipath resistance?','T','I'],
+    ['What is MIMO? How does it increase Wi-Fi throughput?','T','I'],
+    ['What is WPA3? How does it improve over WPA2?','T','I'],
+    ['How do you connect to a Wi-Fi network in Linux from the command line?','C','B'],
+    ['What is the difference between managed mode and monitor mode?','T','I'],
+    ['What is Bluetooth Classic vs BLE? What are their use cases?','T','B'],
+    ['What is the BLE advertising process? What are ADV_IND, ADV_DIRECT_IND?','T','I'],
+    ['What is the BLE GATT profile? What are services and characteristics?','T','I'],
+    ['What is the BLE GAP role? What is central vs peripheral?','T','I'],
+    ['How do you scan for BLE devices in Linux using bluetoothctl or hcitool?','C','I'],
+    ['What is Zigbee? What mesh network topology does it use?','T','I'],
+    ['What is Zigbee coordinator, router, and end device?','T','I'],
+    ['What is LoRa? What is LoRaWAN? How do they differ?','T','I'],
+    ['What is the LoRaWAN spreading factor? How does it trade off range vs data rate?','T','I'],
+    ['What are LoRaWAN device classes A, B, C?','T','I'],
+    ['What is LTE-M? What is NB-IoT? How do they differ from LTE?','T','A'],
+    ['What is EC-GSM-IoT?','T','A'],
+    ['What is Zigbee vs Z-Wave? When would you choose each?','T','A'],
+    ['What is Wi-Fi HaLow (802.11ah)? What makes it suitable for IoT?','T','A'],
+  ]
+},
+{
+  id:'m19',phase:3,num:'19',icon:'⚙️',title:'FlexRay & MOST',
+  desc:'FlexRay static/dynamic segments, MOST network, optical ring, use cases.',
+  qs:[
+    ['What is FlexRay? What automotive applications use it?','T','I'],
+    ['What are the two communication segments in FlexRay?','T','I'],
+    ['What is the static segment in FlexRay? What determines slot allocation?','T','I'],
+    ['What is the dynamic segment in FlexRay? How does it work?','T','I'],
+    ['What is the FlexRay frame format? Describe its fields.','T','I'],
+    ['What is the FlexRay bus guardian? What does it prevent?','T','I'],
+    ['What is FlexRay clock synchronization? Why is it important?','T','I'],
+    ['What is the NIT (Network Idle Time) in FlexRay?','T','I'],
+    ['What is the FlexRay startup process?','T','I'],
+    ['What is FlexRay bus topology? (bus, star, hybrid)','T','I'],
+    ['What is MOST (Media Oriented Systems Transport)?','T','I'],
+    ['What are the MOST network variants? (MOST25, MOST50, MOST150)','T','I'],
+    ['What is the MOST ring topology? How does the master device work?','T','I'],
+    ['What types of data does MOST carry? (synchronous, asynchronous, control)','T','I'],
+    ['How does MOST coexist with CAN in an automotive network?','T','A'],
+  ]
+},
+{
+  id:'m20',phase:3,num:'20',icon:'🔐',title:'Protocol Security',
+  desc:'TLS/DTLS, secure CAN, SOME/IP security, automotive cybersecurity protocols.',
+  qs:[
+    ['What is TLS? What problem does it solve?','T','I'],
+    ['Describe the TLS 1.3 handshake. How is it shorter than TLS 1.2?','T','I'],
+    ['What is a X.509 certificate? What fields does it contain?','T','I'],
+    ['What is mutual TLS (mTLS)? How does it work?','T','I'],
+    ['What is DTLS? When is it used instead of TLS?','T','I'],
+    ['How do you implement TLS in C with mbedTLS?','C','A'],
+    ['What is certificate pinning? How does it prevent MITM attacks?','T','A'],
+    ['What is MAC (Message Authentication Code) in protocol security?','T','I'],
+    ['What is SecOC (Secure Onboard Communication) in AUTOSAR?','T','A'],
+    ['How does SecOC authenticate CAN frames?','T','A'],
+    ['What is the E2E (End-to-End) protection library in AUTOSAR?','T','A'],
+    ['What is IDS (Intrusion Detection System) for CAN bus?','T','A'],
+    ['What is the Plaid protocol? What is its relevance to automotive?','T','A'],
+    ['How does EVITA (E-Safety Vehicle Intrusion Protected Applications) work?','T','A'],
+    ['What is the ISO 21434 cybersecurity requirement for communication protocols?','T','A'],
+    ['What is AUTOSAR CRYPTO stack? What services does it provide?','T','A'],
+    ['How do you implement message authentication for CAN FD frames?','C','A'],
+    ['What is DDS Security? How does it protect ROS2 communication?','T','A'],
+    ['What is the difference between transport security and application security?','T','I'],
+    ['Debug: TLS handshake fails with certificate verification error. Steps to diagnose.','D','A'],
+  ]
+},
+{
+  id:'m21',phase:3,num:'21',icon:'🛠️',title:'Protocol Analysis & Debugging',
+  desc:'Logic analyzer, Wireshark, CANalyzer, protocol dissectors, fault injection.',
+  qs:[
+    ['How do you use a logic analyzer to decode I2C traffic?','C','I'],
+    ['How do you use a logic analyzer to decode SPI traffic?','C','I'],
+    ['How do you use a logic analyzer to decode UART traffic?','C','I'],
+    ['What is Wireshark? How do you capture and filter Ethernet traffic?','C','B'],
+    ['How do you write a Wireshark display filter for CAN frames?','C','I'],
+    ['How do you decode UDS traffic in Wireshark?','C','I'],
+    ['What is CANalyzer? What makes it better than candump for complex analysis?','T','I'],
+    ['What is CANdb++? What is a DBC file?','T','I'],
+    ['What is a DBC file? How does it describe CAN signals?','T','I'],
+    ['How do you use candump with log files for offline analysis?','C','I'],
+    ['What is cansniffer? How do you use it to spot changing signals?','C','I'],
+    ['What is fault injection testing for protocols? Give two examples.','T','A'],
+    ['How do you simulate a bus-off condition for testing?','C','A'],
+    ['How do you use scapy to craft and send custom Ethernet frames?','C','A'],
+    ['How do you use python-can for CAN bus testing and simulation?','C','A'],
+    ['What is a protocol fuzzer? How do you apply it to CAN or UDS?','T','A'],
+    ['How do you measure I2C bus capacitance and its effect on rise time?','T','A'],
+    ['What is eye diagram analysis for high-speed serial links?','T','A'],
+    ['How do you use Wireshark to capture SOME/IP traffic and decode it?','C','A'],
+    ['How do you capture and decode BLE advertising packets in Wireshark?','C','A'],
+  ]
+},
+{
+  id:'m22',phase:3,num:'22',icon:'🌍',title:'DDS — Data Distribution Service',
+  desc:'DDS DCPS model, QoS policies, discovery, Fast DDS, CycloneDDS, ROS2 middleware.',
+  qs:[
+    ['What is DDS? What is the DCPS (Data-Centric Publish-Subscribe) model?','T','I'],
+    ['What is a DDS domain? What is a domain participant?','T','I'],
+    ['What is a DDS topic? What is a data writer and data reader?','T','I'],
+    ['What is DDS discovery? How does SPDP work?','T','I'],
+    ['What is SEDP in DDS discovery?','T','I'],
+    ['What is the DDS RELIABILITY QoS policy? What are its two values?','T','I'],
+    ['What is the DDS DURABILITY QoS policy? Name the four levels.','T','I'],
+    ['What is the DDS DEADLINE QoS policy?','T','I'],
+    ['What is the DDS LIVELINESS QoS policy?','T','I'],
+    ['What is the DDS OWNERSHIP QoS policy? What is ownership strength?','T','A'],
+    ['What is HISTORY QoS policy? KEEP_LAST vs KEEP_ALL?','T','I'],
+    ['How does DDS discovery work on a multicast-capable network?','T','I'],
+    ['How do you configure DDS to use unicast when multicast is unavailable?','C','A'],
+    ['What is Fast DDS (eProsima)? What is CycloneDDS?','T','I'],
+    ['How does DDS relate to ROS2? What is the RMW layer?','T','I'],
+    ['How do you configure Fast DDS via an XML profile?','C','A'],
+    ['What is DDS Security? What three plugins does it define?','T','A'],
+    ['How do you enable shared memory transport in CycloneDDS?','C','A'],
+    ['What is content-filtered topic in DDS?','T','A'],
+    ['How does DDS compare to MQTT for real-time robotics and automotive use?','T','A'],
+    ['What is the XRCE-DDS (eXtremely Resource-Constrained Environments) standard?','T','A'],
+    ['How do you run DDS across two machines on different subnets?','C','A'],
+    ['What is the DDS DataSharing feature in Fast DDS?','T','A'],
+    ['How do you analyze DDS traffic with Wireshark?','C','A'],
+    ['What is the DDS Discovery Server mode? How does it scale for large fleets?','T','A'],
+  ]
+},
+];
+
+// ── Core engine (same as other trackers) ──────────────────
+const ST={};
+try{Object.assign(ST,JSON.parse(localStorage.getItem(SKEY)||'{}'));}catch(e){}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(ST));}catch(e){}}
+function k(mid,qi){return mid+'_'+qi;}
+function isChecked(mid,qi){return!!ST[k(mid,qi)];}
+function toggle(mid,qi){ST[k(mid,qi)]=!ST[k(mid,qi)];save();refreshAll(mid,qi);}
+
+function modStats(m){let d=0;m.qs.forEach((_,i)=>{if(isChecked(m.id,i))d++;});return{done:d,total:m.qs.length};}
+function allStats(){let d=0,t=0,md=0;MODULES.forEach(m=>{const s=modStats(m);d+=s.done;t+=s.total;if(s.done===s.total&&s.total>0)md++;});return{done:d,total:t,modsDone:md};}
+
+function refreshAll(mid,qi){
+  const row=document.getElementById('row-'+mid+'-'+qi);
+  if(row){const c=isChecked(mid,qi);row.className=c?'checked':'';const cc=row.querySelector('.cb-check');if(cc)cc.style.display=c?'block':'none';}
+  const m=MODULES.find(x=>x.id===mid);
+  const s=modStats(m);const pct=s.total?Math.round(s.done/s.total*100):0;
+  const fill=document.getElementById('mfill-'+mid);if(fill)fill.style.width=pct+'%';
+  const cnt=document.getElementById('mcnt-'+mid);if(cnt)cnt.textContent=s.done+'/'+s.total;
+  const badge=document.getElementById('mbadge-'+mid);
+  if(badge){if(pct===0){badge.className='mod-badge badge-ns';badge.textContent='Not started';}
+  else if(pct<100){badge.className='mod-badge badge-ip';badge.textContent=pct+'% done';}
+  else{badge.className='mod-badge badge-done';badge.textContent='Mastered ✓';}}
+  const ms=document.getElementById('ms-pct-'+mid);if(ms)ms.textContent=pct+'%';
+  const mpf=document.getElementById('ms-fill-'+mid);if(mpf)mpf.style.width=pct+'%';
+  const as=allStats();const ap=as.total?Math.round(as.done/as.total*100):0;
+  document.getElementById('done-count').textContent=as.done;
+  document.getElementById('total-count').textContent=as.total;
+  document.getElementById('pct-label').textContent=ap+'%';
+  document.getElementById('mod-done').textContent=as.modsDone;
+  document.getElementById('overall-fill').style.width=ap+'%';
+  const btn=document.getElementById('nav-'+mid);
+  if(btn){btn.className='mod-btn'+(pct===100?' done':pct>0?' partial':'');}
+}
+
+let curPhase=0;
+function filterPhase(p){
+  curPhase=p;
+  document.querySelectorAll('.phase-btn').forEach((b,i)=>b.className='phase-btn'+(i===p?' active':''));
+  renderContent();
+}
+
+function renderModNav(){
+  const as=allStats();
+  document.getElementById('s-total').textContent=as.total;
+  let h='';
+  MODULES.forEach(m=>{
+    const s=modStats(m);const p=s.total?Math.round(s.done/s.total*100):0;
+    h+=`<button id="nav-${m.id}" class="mod-btn${p===100?' done':p>0?' partial':''}" onclick="jumpToModule('${m.id}')">${m.num}</button>`;
+  });
+  document.getElementById('mod-nav').innerHTML=h;
+}
+
+function jumpToModule(id){
+  const el=document.getElementById('card-'+id);
+  if(el){el.scrollIntoView({behavior:'smooth',block:'start'});if(!el.classList.contains('open'))el.classList.add('open');}
+}
+
+function toggleModule(id){document.getElementById('card-'+id).classList.toggle('open');}
+
+function renderContent(){
+  const phases=curPhase===0?[1,2,3]:[curPhase];
+  const pl={1:'Phase 01 · Foundation',2:'Phase 02 · Intermediate',3:'Phase 03 · Advanced'};
+  const TM={'T':'theory','C':'code','D':'debug','S':'design'};
+  const TC={'T':'tag-theory','C':'tag-code','D':'tag-debug','S':'tag-design'};
+  const DM={'B':'Beginner','I':'Intermediate','A':'Advanced'};
+  const DC={'B':'diff-B','I':'diff-I','A':'diff-A'};
+  let h='';
+  phases.forEach(ph=>{
+    const mods=MODULES.filter(m=>m.phase===ph);
+    h+=`<div class="phase-header">${pl[ph]} — ${mods.length} modules</div>`;
+    mods.forEach(m=>{
+      const s=modStats(m);const pct=s.total?Math.round(s.done/s.total*100):0;
+      let bc='mod-badge badge-ns',bt='Not started';
+      if(pct>0&&pct<100){bc='mod-badge badge-ip';bt=pct+'% done';}
+      else if(pct===100){bc='mod-badge badge-done';bt='Mastered ✓';}
+      h+=`<div class="module" id="card-${m.id}">
+        <div class="module-head" onclick="toggleModule('${m.id}')">
+          <div class="module-num">${m.num}</div>
+          <div class="module-icon">${m.icon}</div>
+          <div class="module-info"><div class="module-title">${m.title}</div><div class="module-desc">${m.desc}</div></div>
+          <div class="module-right"><div class="mod-count" id="mcnt-${m.id}">${s.done}/${s.total}</div><div id="mbadge-${m.id}" class="${bc}">${bt}</div></div>
+          <div class="module-chevron">▶</div>
+        </div>
+        <div class="mod-bar"><div class="mod-bar-fill" id="mfill-${m.id}" style="width:${pct}%"></div></div>
+        <div class="module-body">
+          <div class="mod-stats">
+            <div class="ms">Done: <span>${s.done}</span></div>
+            <div class="ms">Total: <span>${s.total}</span></div>
+            <div class="ms">Progress: <span id="ms-pct-${m.id}">${pct}%</span></div>
+            <div class="mod-prog-bar"><div class="mod-prog-fill" id="ms-fill-${m.id}" style="width:${pct}%"></div></div>
+          </div>
+          <div class="q-table-wrap"><table>
+            <thead><tr><th>✓</th><th>#</th><th>Question</th><th>Type</th><th>Difficulty</th><th>Issue</th></tr></thead>
+            <tbody>`;
+      m.qs.forEach((q,qi)=>{
+        const c=isChecked(m.id,qi);
+        h+=`<tr id="row-${m.id}-${qi}" class="${c?'checked':''}" onclick="toggle('${m.id}',${qi})">
+          <td><div class="cb"><span class="cb-check" style="display:${c?'block':'none'}">✓</span></div></td>
+          <td class="q-num">${String(qi+1).padStart(3,'0')}</td>
+          <td class="q-text">${q[0]}</td>
+          <td><span class="tag ${TC[q[1]]}">${TM[q[1]]}</span></td>
+          <td><span class="diff ${DC[q[2]]}">${DM[q[2]]}</span></td>
+          <td class="issue-cell" onclick="event.stopPropagation()"><input class="issue-input" id="iss-${m.id}-${qi}" type="text" placeholder="#" value="${ST['iss_'+m.id+'_'+qi]||''}" oninput="saveIssue('${m.id}',${qi},this.value)" /><a id="issl-${m.id}-${qi}" class="issue-open ${ST['iss_'+m.id+'_'+qi]?'active':''}" href="${ST['iss_'+m.id+'_'+qi]?'https://github.com/'+GH_REPO+'/issues/'+ST['iss_'+m.id+'_'+qi]:'#'}" target="_blank">open</a></td>
+        </tr>`;
+      });
+      h+=`</tbody></table></div></div></div>`;
+    });
+  });
+  document.getElementById('content').innerHTML=h;
+}
+
+renderModNav();
+renderContent();
+const _as=allStats();const _ap=_as.total?Math.round(_as.done/_as.total*100):0;
+document.getElementById('done-count').textContent=_as.done;
+document.getElementById('total-count').textContent=_as.total;
+document.getElementById('pct-label').textContent=_ap+'%';
+document.getElementById('mod-done').textContent=_as.modsDone;
+document.getElementById('overall-fill').style.width=_ap+'%';
+
+function saveIssue(mid, qi, val) {
+  const k = 'iss_' + mid + '_' + qi;
+  if (val.trim()) { ST[k] = val.trim(); } else { delete ST[k]; }
+  save();
+  // update link href and class live
+  const link = document.getElementById('issl-' + mid + '-' + qi);
+  if (link) {
+    if (val.trim()) {
+      link.href = 'https://github.com/' + GH_REPO + '/issues/' + val.trim();
+      link.className = 'issue-open active';
+    } else {
+      link.href = '#';
+      link.className = 'issue-open';
+    }
+  }
+}
+
+
+function saveIssue(mid, qi, val) {
+  const ik = 'iss_' + mid + '_' + qi;
+  if (val.trim()) { ST[ik] = val.trim(); } else { delete ST[ik]; }
+  save();
+  const link = document.getElementById('issl-' + mid + '-' + qi);
+  if (link) {
+    if (val.trim()) {
+      link.href = 'https://github.com/' + GH_REPO + '/issues/' + val.trim();
+      link.className = 'issue-open active';
+    } else {
+      link.href = '#';
+      link.className = 'issue-open';
+    }
+  }
+}
+
+</script>
+</body>
+</html>
